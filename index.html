@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="C++ Programming Course - Basic to Advance, Interview Ready. Learn OOP, DSA basics, Pointers, File Handling, Star Patterns, Quizzes & 30+ Logical Questions."/>
+<title>C++ Programming Course | Basic to Advance Interview Ready</title>
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --bg:#0b1020;
+  --bg-soft:#111933;
+  --card:#151d3b;
+  --card-2:#1b2547;
+  --border:#243064;
+  --text:#e8ecff;
+  --muted:#a7b0d8;
+  --primary:#5b8cff;
+  --primary-2:#7c5cff;
+  --accent:#22d3ee;
+  --success:#22c55e;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --code-bg:#0a1130;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --radius:14px;
+  --grad:linear-gradient(135deg,#5b8cff 0%,#7c5cff 50%,#22d3ee 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Inter,Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 10% -10%,#1a2360 0%,transparent 60%),
+             radial-gradient(900px 500px at 100% 0%,#2a1a60 0%,transparent 60%),
+             var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ===== Navbar ===== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,16,32,.85);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto}
+.logo{font-weight:800;font-size:1.25rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+.nav ul a{color:var(--muted);font-size:.95rem;font-weight:500}
+.nav ul a:hover{color:var(--text)}
+.nav .enroll-btn{background:var(--grad);color:#fff;padding:8px 16px;border-radius:10px;font-weight:600}
+.hamb{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* ===== Hero ===== */
+.hero{padding:80px 0 60px;text-align:center;position:relative}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.85rem;margin-bottom:18px;background:rgba(255,255,255,.03)}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.15;font-weight:800;margin-bottom:18px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:760px;margin:0 auto 28px;font-size:1.05rem}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{cursor:pointer;border:none;padding:13px 24px;border-radius:12px;font-weight:600;font-size:1rem;transition:transform .15s ease, box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-wa{background:#25D366;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:50px auto 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* ===== Section ===== */
+section{padding:70px 0;scroll-margin-top:80px}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800}
+.section-title h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-title p{color:var(--muted);margin-top:8px}
+
+/* ===== Topics grid ===== */
+.grid{display:grid;gap:18px}
+.topics-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.topic-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;transition:.25s; cursor:pointer;
+}
+.topic-card:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:var(--shadow)}
+.topic-card .ico{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.topic-card h3{font-size:1.05rem;margin-bottom:6px}
+.topic-card p{color:var(--muted);font-size:.9rem}
+
+/* ===== Chapters / Course content ===== */
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.chapter{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.chapter h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chapter h3 .num{width:30px;height:30px;border-radius:8px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.chapter ul{list-style:none;padding-left:0}
+.chapter li{padding:6px 0;color:var(--muted);font-size:.92rem;border-bottom:1px dashed var(--border)}
+.chapter li:last-child{border:none}
+.chapter li::before{content:"▸ ";color:var(--accent)}
+
+/* ===== Lesson cards ===== */
+.lesson{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:22px}
+.lesson h3{font-size:1.35rem;margin-bottom:8px;color:#fff}
+.lesson .tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;background:rgba(91,140,255,.15);color:#9ab4ff;margin-right:6px;margin-bottom:8px;border:1px solid rgba(91,140,255,.3)}
+.def, .ex, .real, .out{margin-top:12px;padding:12px 14px;border-radius:10px;border-left:4px solid var(--primary)}
+.def{background:rgba(91,140,255,.08)}
+.ex{background:rgba(124,92,255,.08);border-left-color:var(--primary-2)}
+.real{background:rgba(34,211,238,.08);border-left-color:var(--accent)}
+.out{background:rgba(34,197,94,.08);border-left-color:var(--success)}
+.label{font-weight:700;color:#fff;display:block;margin-bottom:4px;font-size:.92rem;letter-spacing:.3px;text-transform:uppercase}
+pre{
+  background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
+  padding:14px;overflow:auto;font-family:'Fira Code',Consolas,monospace;font-size:.88rem;
+  margin-top:10px;color:#cfe2ff;white-space:pre;
+}
+code{font-family:'Fira Code',Consolas,monospace;color:#9ad7ff}
+.kw{color:#ff7ab6}.str{color:#9be39b}.cm{color:#7e8aa6;font-style:italic}.fn{color:#ffd479}.num{color:#f8b86b}
+
+/* ===== Trainer ===== */
+.trainer{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.trainer .avatar{
+  width:200px;height:200px;border-radius:50%;background:var(--grad);
+  display:grid;place-items:center;font-size:5rem;font-weight:800;color:#fff;
+  box-shadow:var(--shadow);
+}
+.trainer h3{font-size:1.6rem;margin-bottom:6px}
+.trainer .role{color:var(--accent);margin-bottom:10px;font-weight:600}
+.trainer p{color:var(--muted);margin-bottom:10px}
+.trainer .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.trainer .skills span{background:rgba(91,140,255,.15);color:#9ab4ff;padding:5px 12px;border-radius:999px;font-size:.85rem;border:1px solid var(--border)}
+
+/* ===== Pricing ===== */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;text-align:center;position:relative}
+.plan.featured{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box, var(--grad) border-box;border:2px solid transparent}
+.plan .price{font-size:2.4rem;font-weight:800;margin:14px 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan ul{list-style:none;text-align:left;margin:18px 0}
+.plan li{padding:7px 0;color:var(--muted);font-size:.95rem}
+.plan li::before{content:"✓ ";color:var(--success);font-weight:800}
+.featured-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700}
+
+/* ===== Quiz ===== */
+.quiz{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.quiz .q{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--border)}
+.quiz .q:last-child{border:none}
+.quiz .qt{font-weight:600;margin-bottom:10px}
+.quiz .opts{display:grid;gap:8px}
+.opt{padding:10px 14px;border:1px solid var(--border);border-radius:10px;cursor:pointer;background:var(--bg-soft);transition:.15s;font-size:.92rem}
+.opt:hover{border-color:var(--primary)}
+.opt.correct{border-color:var(--success);background:rgba(34,197,94,.12)}
+.opt.wrong{border-color:var(--danger);background:rgba(239,68,68,.12)}
+.quiz-result{margin-top:14px;padding:14px;background:var(--bg-soft);border-radius:10px;text-align:center;font-weight:700;display:none}
+
+/* ===== QA ===== */
+.qa-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.qa-q{padding:14px 18px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.qa-a{padding:0 18px;max-height:0;overflow:hidden;color:var(--muted);transition:.3s;font-size:.93rem}
+.qa-item.open .qa-a{max-height:600px;padding:0 18px 16px}
+.qa-q::after{content:"+";font-size:1.4rem;color:var(--accent);transition:.3s}
+.qa-item.open .qa-q::after{transform:rotate(45deg)}
+
+/* ===== Patterns ===== */
+.pattern-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.pattern{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.pattern h4{font-size:1rem;margin-bottom:10px;color:var(--accent)}
+.pattern .p-label{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg-soft);border:1px solid var(--border);padding:2px 8px;border-radius:6px;margin:8px 0 6px}
+.pattern pre.p-code{margin:0;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:.78rem;color:#cfe2ff;overflow-x:auto;line-height:1.45}
+.pattern pre.p-out{margin:0;background:#0a1320;border:1px dashed var(--border);border-radius:8px;padding:10px;font-size:.85rem;color:#ffd166;font-family:ui-monospace,Menlo,monospace;white-space:pre}
+
+/* ===== Forms ===== */
+.forms-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.form-card h3{margin-bottom:14px}
+.form-card label{display:block;margin-top:12px;margin-bottom:5px;color:var(--muted);font-size:.9rem}
+.form-card input,.form-card textarea,.form-card select{
+  width:100%;padding:11px 14px;background:var(--bg-soft);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.2s
+}
+.form-card input:focus,.form-card textarea:focus,.form-card select:focus{border-color:var(--primary)}
+.form-card textarea{resize:vertical;min-height:90px}
+.form-card .btn{width:100%;margin-top:16px}
+.err{color:var(--danger);font-size:.82rem;margin-top:4px;display:none}
+
+/* ===== Footer ===== */
+footer{background:#070b1d;border-top:1px solid var(--border);padding:40px 0 20px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;margin-bottom:26px}
+.foot-grid h4{margin-bottom:12px;color:#fff}
+.foot-grid a, .foot-grid p{color:var(--muted);font-size:.92rem;display:block;padding:4px 0}
+.foot-grid a:hover{color:var(--text)}
+.copy{text-align:center;color:var(--muted);padding-top:20px;border-top:1px solid var(--border);font-size:.88rem}
+.float-wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:var(--shadow);z-index:100}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:var(--bg-soft);flex-direction:column;padding:18px;border-bottom:1px solid var(--border)}
+  .nav ul.show{display:flex}
+  .hamb{display:block}
+  .nav .enroll-btn{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .trainer{grid-template-columns:1fr;text-align:center}
+  .trainer .avatar{margin:0 auto}
+  .forms-wrap{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:500px){
+  .hero{padding:50px 0 40px}
+  section{padding:50px 0}
+  .foot-grid{grid-template-columns:1fr}
+  .trainer{padding:20px}
+  .trainer .avatar{width:140px;height:140px;font-size:3.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">⚡ Ram Sir</div>
+    <button class="hamb" onclick="document.getElementById('menu').classList.toggle('show')">☰</button>
+    <ul id="menu">
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#chapters">Chapters</a></li>
+      <li><a href="#contents">Course</a></li>
+      <li><a href="#trainer">Trainer</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#qa">Q&amp;A</a></li>
+      <li><a href="#patterns">Patterns</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#pricing" class="enroll-btn">Enroll Now</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">🚀 Basic to Advance · Interview Ready · Hindi + English</span>
+    <h1>Master <span>C++ Programming</span><br/>From Zero to Interview Hero</h1>
+    <p>Complete C++ course with deep theory, real-life examples, 200+ codes, OOPs, Pointers, File Handling, Exception Handling, 30+ logical questions, 20+ star patterns, MCQ quiz and one-to-one mentorship.</p>
+    <div class="cta-row">
+      <a href="#contents" class="btn btn-primary">📚 Start Learning</a>
+      <a href="#pricing" class="btn btn-ghost">💎 View Premium</a>
+      <a href="https://wa.me/919753528324" target="_blank" class="btn btn-wa">💬 WhatsApp Us</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>50+</b><span>Topics Covered</span></div>
+      <div class="stat"><b>200+</b><span>Code Examples</span></div>
+      <div class="stat"><b>30+</b><span>Logical Q&amp;A</span></div>
+      <div class="stat"><b>20+</b><span>Star Patterns</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Why Programming ===== -->
+<section id="why">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why <span>Programming?</span></h2>
+      <p>The foundation behind every modern technology</p>
+    </div>
+    <div class="lesson">
+      <h3>Why we learn programming</h3>
+      <div class="def"><span class="label">Definition</span>
+        Programming is the process of giving step-by-step instructions to a computer to solve problems and automate tasks. Without programming, no software, app, website or AI exists.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Just like a chef needs a recipe to cook food, a computer needs a program to perform any work — Instagram, Google, ATM, traffic lights, even your microwave runs on code.</div>
+      <div class="ex"><span class="label">Top Reasons</span>
+        ✅ High-paying career opportunities &nbsp; ✅ Build apps, games &amp; websites &nbsp; ✅ Improves logical &amp; problem-solving thinking &nbsp; ✅ Foundation for AI, ML, Data Science &nbsp; ✅ Freelancing &amp; startup possibilities &nbsp; ✅ Automate boring tasks
+      </div>
+    </div>
+
+    <div class="lesson">
+      <h3>Communication Lifecycle of Programming</h3>
+      <div class="def"><span class="label">Definition</span>
+        It is the cycle through which a written program (source code) communicates with the machine and finally produces output.</div>
+      <div class="ex"><span class="label">Lifecycle Steps</span>
+        1️⃣ <b>Source Code</b> (you write in C++) →
+        2️⃣ <b>Preprocessor</b> (handles #include, macros) →
+        3️⃣ <b>Compiler</b> (converts to assembly) →
+        4️⃣ <b>Assembler</b> (converts to machine code/object file) →
+        5️⃣ <b>Linker</b> (links libraries → .exe) →
+        6️⃣ <b>Loader/CPU</b> (loads to RAM &amp; executes) →
+        7️⃣ <b>Output</b> on screen.
+      </div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like sending a courier: you pack (write code) → courier sorts &amp; checks (compiler) → vehicle delivers (linker/loader) → customer receives (output).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Topics ===== -->
+<section id="topics">
+  <div class="container">
+    <div class="section-title">
+      <h2>Course <span>Topics</span></h2>
+      <p>Everything you need from beginner to advanced level</p>
+    </div>
+    <div class="grid topics-grid">
+      <div class="topic-card"><div class="ico">V</div><h3>Variables &amp; Data Types</h3><p>int, float, double, char, string with examples</p></div>
+      <div class="topic-card"><div class="ico">⚙</div><h3>Operators</h3><p>Arithmetic, Logical, Bitwise, Ternary &amp; more</p></div>
+      <div class="topic-card"><div class="ico">If</div><h3>Decision Making</h3><p>if-else, nested if, switch case</p></div>
+      <div class="topic-card"><div class="ico">⟳</div><h3>Loops</h3><p>for, while, do-while with logic problems</p></div>
+      <div class="topic-card"><div class="ico">F()</div><h3>Functions</h3><p>All 4 types + recursion + inline</p></div>
+      <div class="topic-card"><div class="ico">[ ]</div><h3>Arrays</h3><p>1D, 2D arrays + sorting + searching</p></div>
+      <div class="topic-card"><div class="ico">"S"</div><h3>Strings</h3><p>std::string, C-style + all functions</p></div>
+      <div class="topic-card"><div class="ico">→</div><h3>Pointers</h3><p>Pointer types, references, arrays of pointers</p></div>
+      <div class="topic-card"><div class="ico">⊞</div><h3>Structures</h3><p>struct definition, nested struct, array of struct</p></div>
+      <div class="topic-card"><div class="ico">∪</div><h3>Unions</h3><p>Memory sharing concept &amp; difference from struct</p></div>
+      <div class="topic-card"><div class="ico">📁</div><h3>File Handling</h3><p>ifstream, ofstream, fstream — read/write files</p></div>
+      <div class="topic-card"><div class="ico">🧠</div><h3>Memory Management</h3><p>new, delete, dynamic allocation, leaks</p></div>
+      <div class="topic-card"><div class="ico">⚠</div><h3>Exception Handling</h3><p>try, catch, throw, custom exceptions</p></div>
+      <div class="topic-card"><div class="ico">🏛</div><h3>Class &amp; Object</h3><p>Foundation of OOP with constructors</p></div>
+      <div class="topic-card"><div class="ico">⇩</div><h3>Inheritance</h3><p>All 5 types — single, multiple, multilevel...</p></div>
+      <div class="topic-card"><div class="ico">⇄</div><h3>Polymorphism</h3><p>Compile-time &amp; Run-time polymorphism</p></div>
+      <div class="topic-card"><div class="ico">🔒</div><h3>Encapsulation</h3><p>Wrapping data + methods together</p></div>
+      <div class="topic-card"><div class="ico">🙈</div><h3>Data Hiding &amp; Abstraction</h3><p>Access modifiers + abstract classes</p></div>
+      <div class="topic-card"><div class="ico">★</div><h3>20+ Star Patterns</h3><p>Pyramid, diamond, hollow, number patterns</p></div>
+      <div class="topic-card"><div class="ico">Q</div><h3>30+ Logical Q&amp;A</h3><p>Interview level coding problems</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chapters ===== -->
+<section id="chapters" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-title">
+      <h2>Course <span>Chapters</span></h2>
+      <p>10 well-structured chapters covering everything</p>
+    </div>
+    <div class="chapters">
+      <div class="chapter"><h3><span class="num">1</span>Foundation</h3>
+        <ul><li>Why programming</li><li>Communication lifecycle</li><li>First C++ program</li><li>Compiler &amp; IDE setup</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">2</span>Variables &amp; Operators</h3>
+        <ul><li>Variables &amp; data types</li><li>All operator types</li><li>Type casting</li><li>Static vs dynamic input</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">3</span>Control Flow</h3>
+        <ul><li>if / else / nested-if</li><li>switch case</li><li>for, while, do-while</li><li>break &amp; continue</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">4</span>Functions</h3>
+        <ul><li>4 types of functions</li><li>Recursion</li><li>Function overloading</li><li>Inline &amp; default arguments</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">5</span>Arrays &amp; Strings</h3>
+        <ul><li>1D &amp; 2D arrays</li><li>String &amp; C-style string</li><li>String functions</li><li>Sorting &amp; searching</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">6</span>Pointers &amp; Memory</h3>
+        <ul><li>Pointer basics &amp; types</li><li>References</li><li>new / delete</li><li>Memory leaks</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">7</span>Struct, Union, File</h3>
+        <ul><li>Structures</li><li>Unions</li><li>File I/O</li><li>Reading/writing data</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">8</span>OOP Concepts</h3>
+        <ul><li>Class &amp; Object</li><li>Constructor / Destructor</li><li>Encapsulation, Abstraction</li><li>Data Hiding</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">9</span>Inheritance &amp; Polymorphism</h3>
+        <ul><li>5 types of inheritance</li><li>Function/operator overloading</li><li>Virtual functions</li><li>Function overriding</li></ul>
+      </div>
+      <div class="chapter"><h3><span class="num">10</span>Advanced &amp; Interview</h3>
+        <ul><li>Exception handling</li><li>Star patterns</li><li>30+ logical Q&amp;A</li><li>MCQ quiz &amp; revision</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Course Contents (Lessons) — DETAILED ===== -->
+<section id="contents">
+  <div class="container">
+    <div class="section-title">
+      <h2>Course <span>Contents — Detailed</span></h2>
+      <p>Each topic: Definition · Real-life Hint · Types · Multiple Code Examples · Output</p>
+    </div>
+
+    <!-- 1. Introduction & Structure of C++ Program -->
+    <div class="lesson">
+      <span class="tag">Chapter 1</span><span class="tag">Beginner</span>
+      <h3>1. Introduction &amp; Structure of a C++ Program</h3>
+      <div class="def"><span class="label">Definition</span>
+        C++ is a general-purpose, compiled, statically-typed, multi-paradigm language created by <b>Bjarne Stroustrup</b> in 1979 at Bell Labs. It extends C with classes, templates, and exception handling. Every C++ program starts execution from the <code>main()</code> function.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like a recipe — first ingredients (headers), then setup (namespace), then the cooking steps (main function).</div>
+      <div class="ex"><span class="label">Structure</span>
+        1️⃣ Preprocessor directives (<code>#include</code>) <br/>
+        2️⃣ Namespace (<code>using namespace std;</code>) <br/>
+        3️⃣ <code>main()</code> function — entry point <br/>
+        4️⃣ Statements end with <code>;</code> <br/>
+        5️⃣ <code>return 0;</code> — success status to OS
+      </div>
+<pre><code><span class="cm">// First C++ program</span>
+<span class="kw">#include</span>&lt;iostream&gt;     <span class="cm">// for cout, cin</span>
+<span class="kw">using namespace</span> std;  <span class="cm">// avoid std::</span>
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    cout &lt;&lt; <span class="str">"Hello, C++ World!"</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Hello, C++ World!</div>
+    </div>
+
+    <!-- 2. Variables -->
+    <div class="lesson">
+      <span class="tag">Beginner</span>
+      <h3>2. Variables in C++</h3>
+      <div class="def"><span class="label">Definition</span>
+        A variable is a <b>named memory location</b> used to store a value that can change during program execution. Every variable has 3 things: <b>Name, Type, Value</b>. Syntax: <code>type name = value;</code></div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like labeled boxes — the label is the name, the box size is the type, what's inside is the value.</div>
+      <div class="ex"><span class="label">Types of Variables</span>
+        • <b>Local</b> — declared inside a function, lifetime = function call<br/>
+        • <b>Global</b> — declared outside all functions, accessible everywhere<br/>
+        • <b>Static</b> — keeps its value between function calls<br/>
+        • <b>Constant</b> — value cannot change (<code>const int x=10;</code>)
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> g = <span class="num">100</span>;             <span class="cm">// global</span>
+
+<span class="kw">void</span> <span class="fn">demo</span>(){
+    <span class="kw">static</span> <span class="kw">int</span> s = <span class="num">0</span>;    <span class="cm">// static</span>
+    s++;
+    cout &lt;&lt; <span class="str">"Static s = "</span> &lt;&lt; s &lt;&lt; endl;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> age = <span class="num">23</span>;        <span class="cm">// local</span>
+    <span class="kw">const</span> <span class="kw">float</span> PI = <span class="num">3.14f</span>;
+    string name = <span class="str">"Ram"</span>;
+
+    cout &lt;&lt; name &lt;&lt; <span class="str">" "</span> &lt;&lt; age &lt;&lt; <span class="str">" "</span> &lt;&lt; PI &lt;&lt; <span class="str">" "</span> &lt;&lt; g &lt;&lt; endl;
+    demo(); demo(); demo();
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Ram 23 3.14 100<br/>Static s = 1<br/>Static s = 2<br/>Static s = 3</div>
+    </div>
+
+    <!-- 3. Data Types -->
+    <div class="lesson">
+      <span class="tag">Beginner</span>
+      <h3>3. Data Types</h3>
+      <div class="def"><span class="label">Definition</span>
+        A data type tells the compiler what kind of value a variable holds and how much memory to reserve.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like containers — bottle for water (liquid), plate for food (solid). Right container for right data.</div>
+      <div class="ex"><span class="label">Categories</span>
+        ✅ <b>Primitive</b>: int, float, double, char, bool, void<br/>
+        ✅ <b>Derived</b>: array, pointer, reference, function<br/>
+        ✅ <b>User-defined</b>: struct, union, class, enum, typedef<br/>
+        ✅ <b>Modifiers</b>: signed, unsigned, short, long
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">enum</span> Color { RED, GREEN, BLUE };
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span>    a = <span class="num">23</span>;          <span class="cm">// 4 bytes</span>
+    <span class="kw">float</span>  b = <span class="num">34.45f</span>;      <span class="cm">// 4 bytes</span>
+    <span class="kw">double</span> c = <span class="num">3434.5454</span>;   <span class="cm">// 8 bytes</span>
+    <span class="kw">char</span>   d = <span class="str">'A'</span>;         <span class="cm">// 1 byte</span>
+    <span class="kw">bool</span>   e = <span class="kw">true</span>;        <span class="cm">// 1 byte</span>
+    string f  = <span class="str">"Hello"</span>;
+    Color  g  = GREEN;
+
+    cout &lt;&lt; <span class="str">"int="</span> &lt;&lt; <span class="kw">sizeof</span>(a) &lt;&lt; <span class="str">" float="</span> &lt;&lt; <span class="kw">sizeof</span>(b) &lt;&lt; endl;
+    cout &lt;&lt; a &lt;&lt; <span class="str">" "</span> &lt;&lt; b &lt;&lt; <span class="str">" "</span> &lt;&lt; c &lt;&lt; <span class="str">" "</span> &lt;&lt; d &lt;&lt; <span class="str">" "</span> &lt;&lt; e &lt;&lt; <span class="str">" "</span> &lt;&lt; f &lt;&lt; <span class="str">" "</span> &lt;&lt; g;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>int=4 float=4<br/>23 34.45 3434.55 A 1 Hello 1</div>
+    </div>
+
+    <!-- 4. Operators -->
+    <div class="lesson">
+      <span class="tag">Beginner</span>
+      <h3>4. Operators (All 8 Types)</h3>
+      <div class="def"><span class="label">Definition</span>
+        Operators are special symbols that tell the compiler to perform a specific operation on operands.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like a shopping bill: + adds price, − gives discount, × multiplies quantity, ÷ splits with friends.</div>
+      <div class="ex"><span class="label">8 Categories</span>
+        1️⃣ <b>Arithmetic</b>: + − * / %<br/>
+        2️⃣ <b>Assignment</b>: = += −= *= /=<br/>
+        3️⃣ <b>Relational</b>: == != &gt; &lt; &gt;= &lt;=<br/>
+        4️⃣ <b>Logical</b>: &amp;&amp; || !<br/>
+        5️⃣ <b>Bitwise</b>: &amp; | ^ ~ &lt;&lt; &gt;&gt;<br/>
+        6️⃣ <b>Increment / Decrement</b>: ++ −−<br/>
+        7️⃣ <b>Sizeof</b>: sizeof(x)<br/>
+        8️⃣ <b>Ternary</b>: cond ? a : b
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> a=<span class="num">10</span>, b=<span class="num">3</span>;
+    cout &lt;&lt; <span class="str">"Add : "</span> &lt;&lt; (a+b) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Mod : "</span> &lt;&lt; (a%b) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Eq  : "</span> &lt;&lt; (a==b) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"And : "</span> &lt;&lt; (a&gt;b &amp;&amp; b&gt;<span class="num">0</span>) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"BitA: "</span> &lt;&lt; (a&amp;b) &lt;&lt; endl;       <span class="cm">// 1010 &amp; 0011 = 0010</span>
+    cout &lt;&lt; <span class="str">"Shft: "</span> &lt;&lt; (a&lt;&lt;<span class="num">1</span>) &lt;&lt; endl;     <span class="cm">// 20</span>
+    cout &lt;&lt; <span class="str">"Inc : "</span> &lt;&lt; (++a) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Size: "</span> &lt;&lt; <span class="kw">sizeof</span>(a) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Tern: "</span> &lt;&lt; (a&gt;b ? <span class="str">"a big"</span> : <span class="str">"b big"</span>);
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Add : 13<br/>Mod : 1<br/>Eq  : 0<br/>And : 1<br/>BitA: 2<br/>Shft: 20<br/>Inc : 11<br/>Size: 4<br/>Tern: a big</div>
+    </div>
+
+    <!-- 5. Decision Making -->
+    <div class="lesson">
+      <span class="tag">Beginner</span>
+      <h3>5. Decision Making (if / else if / switch)</h3>
+      <div class="def"><span class="label">Definition</span>
+        Decision-making (control flow) statements execute different code blocks depending on whether a condition is true or false.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        IF it rains → take an umbrella, ELSE wear sunglasses. Same logic, just in code.</div>
+      <div class="ex"><span class="label">Forms</span>
+        • <b>if</b> — single condition<br/>
+        • <b>if-else</b> — two-way branch<br/>
+        • <b>if-else if-else</b> — multi-branch (ladder)<br/>
+        • <b>nested if</b> — if inside another if<br/>
+        • <b>switch</b> — multi-way branch on equal-value comparison
+      </div>
+<pre><code><span class="cm">// Grade calculator with if-else-if and switch</span>
+<span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> marks = <span class="num">75</span>;
+    <span class="kw">char</span> g;
+    <span class="kw">if</span>(marks &gt;= <span class="num">71</span>)      g = <span class="str">'A'</span>;
+    <span class="kw">else if</span>(marks &gt;= <span class="num">51</span>) g = <span class="str">'B'</span>;
+    <span class="kw">else if</span>(marks &gt;= <span class="num">36</span>) g = <span class="str">'C'</span>;
+    <span class="kw">else</span>                  g = <span class="str">'F'</span>;
+
+    <span class="kw">switch</span>(g){
+        <span class="kw">case</span> <span class="str">'A'</span>: cout &lt;&lt; <span class="str">"First Division"</span>; <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="str">'B'</span>: cout &lt;&lt; <span class="str">"Second Division"</span>; <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="str">'C'</span>: cout &lt;&lt; <span class="str">"Third Division"</span>; <span class="kw">break</span>;
+        <span class="kw">default</span>: cout &lt;&lt; <span class="str">"Fail"</span>;
+    }
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>First Division</div>
+    </div>
+
+    <!-- 6. Loops -->
+    <div class="lesson">
+      <span class="tag">Beginner</span>
+      <h3>6. Loops (for / while / do-while)</h3>
+      <div class="def"><span class="label">Definition</span>
+        A loop repeats a block of code as long as a condition is true. Every loop has 3 parts: <b>initialization, condition, update</b>.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Setting an alarm to ring 5 times, doing 10 push-ups, watering 7 plants — all are loops.</div>
+      <div class="ex"><span class="label">Types</span>
+        • <b>for</b> — when count is known<br/>
+        • <b>while</b> — when count is unknown, runs 0 or more times<br/>
+        • <b>do-while</b> — runs <b>at least once</b><br/>
+        • <b>range-based for</b> — iterates over a container (C++11+)<br/>
+        • <b>break / continue</b> — exit / skip iteration
+      </div>
+<pre><code><span class="cm">// Multiplication table + sum of even numbers</span>
+<span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> t = <span class="num">5</span>;
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">1</span>; i&lt;=<span class="num">5</span>; i++)
+        cout &lt;&lt; t &lt;&lt; <span class="str">" x "</span> &lt;&lt; i &lt;&lt; <span class="str">" = "</span> &lt;&lt; (t*i) &lt;&lt; endl;
+
+    <span class="kw">int</span> sum=<span class="num">0</span>, n=<span class="num">10</span>;
+    <span class="kw">while</span>(n &gt; <span class="num">0</span>){
+        <span class="kw">if</span>(n%<span class="num">2</span>==<span class="num">0</span>) sum += n;
+        n--;
+    }
+    cout &lt;&lt; <span class="str">"Sum of even 1-10: "</span> &lt;&lt; sum;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>5 x 1 = 5<br/>5 x 2 = 10<br/>5 x 3 = 15<br/>5 x 4 = 20<br/>5 x 5 = 25<br/>Sum of even 1-10: 30</div>
+    </div>
+
+    <!-- 7. Functions -->
+    <div class="lesson">
+      <span class="tag">Intermediate</span>
+      <h3>7. Functions (4 Categories)</h3>
+      <div class="def"><span class="label">Definition</span>
+        A function is a <b>self-contained reusable block of code</b> that performs a specific task. Define once, call many times.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like a coffee machine — press button (call), get coffee (return). Same machine works hundreds of times.</div>
+      <div class="ex"><span class="label">4 Categories (by parameter / return)</span>
+        1️⃣ No params, no return — <code>void f()</code><br/>
+        2️⃣ With params, no return — <code>void f(int a)</code><br/>
+        3️⃣ No params, with return — <code>int f()</code><br/>
+        4️⃣ With params, with return — <code>int f(int a, int b)</code><br/>
+        Plus: <b>default arguments</b>, <b>inline functions</b>, <b>recursion</b>, <b>function overloading</b>, <b>pass by value vs reference</b>.
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> <span class="fn">greet</span>(string n = <span class="str">"Guest"</span>){           <span class="cm">// default arg</span>
+    cout &lt;&lt; <span class="str">"Hello "</span> &lt;&lt; n &lt;&lt; endl;
+}
+<span class="kw">int</span>  <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b){ <span class="kw">return</span> a+b; }
+
+<span class="kw">void</span> <span class="fn">swapByRef</span>(<span class="kw">int</span> &amp;x, <span class="kw">int</span> &amp;y){           <span class="cm">// pass by ref</span>
+    <span class="kw">int</span> t=x; x=y; y=t;
+}
+
+<span class="kw">int</span>  <span class="fn">fact</span>(<span class="kw">int</span> n){                       <span class="cm">// recursion</span>
+    <span class="kw">return</span> (n&lt;=<span class="num">1</span>) ? <span class="num">1</span> : n * fact(n-<span class="num">1</span>);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    greet(); greet(<span class="str">"Ram"</span>);
+    cout &lt;&lt; <span class="str">"Sum = "</span> &lt;&lt; add(<span class="num">5</span>,<span class="num">7</span>) &lt;&lt; endl;
+    <span class="kw">int</span> a=<span class="num">10</span>, b=<span class="num">20</span>; swapByRef(a,b);
+    cout &lt;&lt; <span class="str">"After swap: "</span> &lt;&lt; a &lt;&lt; <span class="str">" "</span> &lt;&lt; b &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"5! = "</span> &lt;&lt; fact(<span class="num">5</span>);
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Hello Guest<br/>Hello Ram<br/>Sum = 12<br/>After swap: 20 10<br/>5! = 120</div>
+    </div>
+
+    <!-- 8. Arrays -->
+    <div class="lesson">
+      <span class="tag">Intermediate</span>
+      <h3>8. Arrays (1D, 2D &amp; Functions)</h3>
+      <div class="def"><span class="label">Definition</span>
+        An array is a collection of elements of the <b>same data type</b> stored in <b>contiguous memory</b>. Index starts at <b>0</b>.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A train with seats numbered 0, 1, 2 … n − each seat (index) holds one passenger (element).</div>
+      <div class="ex"><span class="label">Types &amp; Operations</span>
+        • <b>1D array</b> — single row<br/>
+        • <b>2D array</b> — matrix (rows × cols)<br/>
+        • <b>Multidimensional</b> — 3D, 4D…<br/>
+        Common operations: traverse, search (linear/binary), find max/min, sort, reverse, sum, average.
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">findMax</span>(<span class="kw">int</span> a[], <span class="kw">int</span> n){
+    <span class="kw">int</span> mx = a[<span class="num">0</span>];
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">1</span>; i&lt;n; i++) <span class="kw">if</span>(a[i]&gt;mx) mx=a[i];
+    <span class="kw">return</span> mx;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> arr[] = {<span class="num">2</span>,<span class="num">3</span>,<span class="num">1</span>,<span class="num">5</span>,<span class="num">7</span>};
+    cout &lt;&lt; <span class="str">"Max: "</span> &lt;&lt; findMax(arr,<span class="num">5</span>) &lt;&lt; endl;
+
+    <span class="cm">// 2D array (matrix)</span>
+    <span class="kw">int</span> m[<span class="num">2</span>][<span class="num">3</span>] = {{<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>},{<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>}};
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i&lt;<span class="num">2</span>; i++){
+        <span class="kw">for</span>(<span class="kw">int</span> j=<span class="num">0</span>; j&lt;<span class="num">3</span>; j++)
+            cout &lt;&lt; m[i][j] &lt;&lt; <span class="str">" "</span>;
+        cout &lt;&lt; endl;
+    }
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Max: 7<br/>1 2 3<br/>4 5 6</div>
+    </div>
+
+    <!-- 9. Strings -->
+    <div class="lesson">
+      <span class="tag">Intermediate</span>
+      <h3>9. Strings, Types &amp; Functions</h3>
+      <div class="def"><span class="label">Definition</span>
+        A string is a sequence of characters. C++ provides 2 representations: <b>std::string</b> (modern, dynamic) and <b>C-style char array</b> (<code>char s[]="hi";</code>).</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A string is like a WhatsApp message — letters joined together as one piece of text.</div>
+      <div class="ex"><span class="label">Types</span>
+        • <b>C-style</b>: <code>char name[20];</code> — null-terminated <code>'\0'</code><br/>
+        • <b>std::string</b>: <code>string name;</code> — safer, dynamic size, member functions<br/>
+        <span class="label">Common Functions</span>
+        length() / size(), find(), substr(), replace(), insert(), append(), compare(), erase(), empty(), clear(), c_str(), getline()
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">#include</span>&lt;cstring&gt;
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="cm">// C-style string</span>
+    <span class="kw">char</span> c[] = <span class="str">"Hello"</span>;
+    cout &lt;&lt; <span class="str">"C-len: "</span> &lt;&lt; strlen(c) &lt;&lt; endl;
+
+    <span class="cm">// std::string</span>
+    string a = <span class="str">"Ram"</span>, b = <span class="str">"Gopal"</span>;
+    string full = a + <span class="str">" "</span> + b;
+    cout &lt;&lt; full &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Length : "</span> &lt;&lt; full.length() &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Sub    : "</span> &lt;&lt; full.substr(<span class="num">0</span>,<span class="num">3</span>) &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Find   : "</span> &lt;&lt; full.find(<span class="str">"Gopal"</span>) &lt;&lt; endl;
+    full.replace(<span class="num">0</span>,<span class="num">3</span>,<span class="str">"Shyam"</span>);
+    cout &lt;&lt; <span class="str">"Replace: "</span> &lt;&lt; full;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>C-len: 5<br/>Ram Gopal<br/>Length : 9<br/>Sub    : Ram<br/>Find   : 4<br/>Replace: Shyam Gopal</div>
+    </div>
+
+    <!-- 10. Pointers -->
+    <div class="lesson">
+      <span class="tag">Advanced</span>
+      <h3>10. Pointers &amp; Their Types</h3>
+      <div class="def"><span class="label">Definition</span>
+        A pointer is a variable that stores the <b>memory address</b> of another variable. Declared with <code>*</code>; address taken with <code>&amp;</code>; value at address read with <code>*</code> (dereference).</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A pointer is like a Google Maps pin — it doesn't hold the house, it shows where the house is located.</div>
+      <div class="ex"><span class="label">Types</span>
+        1️⃣ <b>Null pointer</b> — points to nothing (<code>nullptr</code>)<br/>
+        2️⃣ <b>Wild pointer</b> — uninitialized, dangerous<br/>
+        3️⃣ <b>Void pointer</b> — generic, can hold any address<br/>
+        4️⃣ <b>Dangling pointer</b> — points to freed memory<br/>
+        5️⃣ <b>Function pointer</b> — stores address of a function<br/>
+        6️⃣ <b>Pointer to pointer</b> — <code>int **pp;</code><br/>
+        7️⃣ <b>Array pointer</b> — name of array is a pointer to first element
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> a = <span class="num">10</span>;
+    <span class="kw">int</span> *p = &amp;a;          <span class="cm">// pointer</span>
+    <span class="kw">int</span> **pp = &amp;p;         <span class="cm">// pointer to pointer</span>
+    <span class="kw">int</span> *np = <span class="kw">nullptr</span>;     <span class="cm">// null pointer</span>
+    <span class="kw">void</span> *vp = &amp;a;         <span class="cm">// void pointer</span>
+
+    cout &lt;&lt; <span class="str">"Value   : "</span> &lt;&lt; *p &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Via **  : "</span> &lt;&lt; **pp &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Address : "</span> &lt;&lt; p &lt;&lt; endl;
+
+    *p = <span class="num">99</span>;
+    cout &lt;&lt; <span class="str">"New a   : "</span> &lt;&lt; a &lt;&lt; endl;
+
+    <span class="kw">int</span> arr[<span class="num">3</span>] = {<span class="num">10</span>,<span class="num">20</span>,<span class="num">30</span>};
+    <span class="kw">int</span> *ap = arr;
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i&lt;<span class="num">3</span>; i++)
+        cout &lt;&lt; *(ap+i) &lt;&lt; <span class="str">" "</span>;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Value   : 10<br/>Via **  : 10<br/>Address : 0x7ffe...<br/>New a   : 99<br/>10 20 30</div>
+    </div>
+
+    <!-- 11. Memory Management -->
+    <div class="lesson">
+      <span class="tag">Advanced</span>
+      <h3>11. Memory Management (new / delete)</h3>
+      <div class="def"><span class="label">Definition</span>
+        Memory management = allocating and freeing memory dynamically at runtime using <code>new</code> and <code>delete</code>. Done on the <b>heap</b> (free store), unlike local variables which live on the <b>stack</b>.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Booking a hotel room when needed (<code>new</code>) and checking out when done (<code>delete</code>). Forget to checkout → memory leak (extra bill!).</div>
+      <div class="ex"><span class="label">Key Points</span>
+        • <code>new</code> → allocate single object<br/>
+        • <code>new[]</code> → allocate array<br/>
+        • <code>delete</code> → free single object<br/>
+        • <code>delete[]</code> → free array<br/>
+        • <b>Memory leak</b> = allocated but never freed<br/>
+        • <b>Dangling pointer</b> = used after delete
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">int</span> *p = <span class="kw">new</span> <span class="kw">int</span>(<span class="num">50</span>);
+    cout &lt;&lt; <span class="str">"Single: "</span> &lt;&lt; *p &lt;&lt; endl;
+    <span class="kw">delete</span> p;
+
+    <span class="kw">int</span> n=<span class="num">5</span>;
+    <span class="kw">int</span> *arr = <span class="kw">new</span> <span class="kw">int</span>[n];
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i&lt;n; i++) arr[i] = i*i;
+    <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i&lt;n; i++) cout &lt;&lt; arr[i] &lt;&lt; <span class="str">" "</span>;
+    <span class="kw">delete</span>[] arr;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Single: 50<br/>0 1 4 9 16</div>
+    </div>
+
+    <!-- 12. Structures -->
+    <div class="lesson">
+      <span class="tag">Intermediate</span>
+      <h3>12. Structures (struct)</h3>
+      <div class="def"><span class="label">Definition</span>
+        A structure is a <b>user-defined data type</b> that groups variables of <b>different types</b> under a single name. Each member gets <b>its own memory</b>.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A student profile = name (string) + age (int) + marks (float) — one entity grouping different data.</div>
+      <div class="ex"><span class="label">Key Points</span>
+        • Members are <b>public by default</b><br/>
+        • Can contain functions (in C++)<br/>
+        • Access via dot operator <code>.</code> or arrow <code>-&gt;</code> (with pointer)
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream</span>&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">struct</span> Student{
+    string name;
+    <span class="kw">int</span>    roll;
+    <span class="kw">float</span>  marks;
+    <span class="kw">void</span> show(){
+        cout &lt;&lt; name &lt;&lt; <span class="str">" | "</span> &lt;&lt; roll &lt;&lt; <span class="str">" | "</span> &lt;&lt; marks &lt;&lt; endl;
+    }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    Student s1 = {<span class="str">"Ram"</span>, <span class="num">10</span>, <span class="num">89.5</span>};
+    Student s2 = {<span class="str">"Shyam"</span>, <span class="num">11</span>, <span class="num">76.0</span>};
+    s1.show();
+    s2.show();
+
+    Student *p = &amp;s1;
+    cout &lt;&lt; <span class="str">"Via ptr: "</span> &lt;&lt; p-&gt;name;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Ram | 10 | 89.5<br/>Shyam | 11 | 76<br/>Via ptr: Ram</div>
+    </div>
+
+    <!-- 13. Unions -->
+    <div class="lesson">
+      <span class="tag">Intermediate</span>
+      <h3>13. Unions</h3>
+      <div class="def"><span class="label">Definition</span>
+        A union is similar to a structure, but <b>all members share the same memory location</b>. Only one member holds a meaningful value at a time. Size = size of its largest member.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like a TV remote screen showing either time, channel, or volume — never all at once.</div>
+      <div class="ex"><span class="label">Struct vs Union</span>
+        • Struct → separate memory per member, total size = sum<br/>
+        • Union → shared memory, size = largest member<br/>
+        Useful for: type punning, saving memory, hardware registers.
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">union</span> Data{
+    <span class="kw">int</span>   i;
+    <span class="kw">float</span> f;
+    <span class="kw">char</span>  c;
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    cout &lt;&lt; <span class="str">"Size: "</span> &lt;&lt; <span class="kw">sizeof</span>(Data) &lt;&lt; endl;  <span class="cm">// 4 (largest = float)</span>
+    Data d;
+    d.i = <span class="num">10</span>;
+    cout &lt;&lt; <span class="str">"i = "</span> &lt;&lt; d.i &lt;&lt; endl;
+    d.f = <span class="num">3.14f</span>;          <span class="cm">// overwrites i's bytes</span>
+    cout &lt;&lt; <span class="str">"f = "</span> &lt;&lt; d.f;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Size: 4<br/>i = 10<br/>f = 3.14</div>
+    </div>
+
+    <!-- 14. File Handling -->
+    <div class="lesson">
+      <span class="tag">Advanced</span>
+      <h3>14. File Handling</h3>
+      <div class="def"><span class="label">Definition</span>
+        File handling lets a program <b>read from</b> and <b>write to</b> files on disk so data persists after the program ends. Header: <code>&lt;fstream&gt;</code>.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like writing notes in a notebook (<code>ofstream</code>) and later re-reading them (<code>ifstream</code>) — saved even if you close the book.</div>
+      <div class="ex"><span class="label">3 Stream Classes</span>
+        • <b>ofstream</b> — output (write) to file<br/>
+        • <b>ifstream</b> — input (read) from file<br/>
+        • <b>fstream</b> — both read &amp; write<br/>
+        <b>Modes</b>: ios::in, ios::out, ios::app, ios::binary, ios::trunc
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">#include</span>&lt;fstream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="cm">// Write</span>
+    ofstream w(<span class="str">"data.txt"</span>);
+    w &lt;&lt; <span class="str">"Hello File!"</span> &lt;&lt; endl;
+    w &lt;&lt; <span class="str">"Line 2"</span> &lt;&lt; endl;
+    w.close();
+
+    <span class="cm">// Read</span>
+    ifstream r(<span class="str">"data.txt"</span>);
+    string line;
+    <span class="kw">while</span>(getline(r,line))
+        cout &lt;&lt; line &lt;&lt; endl;
+    r.close();
+
+    <span class="cm">// Append</span>
+    ofstream a(<span class="str">"data.txt"</span>, ios::app);
+    a &lt;&lt; <span class="str">"Appended line"</span>;
+    a.close();
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Hello File!<br/>Line 2</div>
+    </div>
+
+    <!-- 15. Exception Handling -->
+    <div class="lesson">
+      <span class="tag">Advanced</span>
+      <h3>15. Exception Handling (try / catch / throw)</h3>
+      <div class="def"><span class="label">Definition</span>
+        Exception handling deals with <b>runtime errors</b> in a controlled way using <code>try</code>, <code>catch</code>, and <code>throw</code> so the program doesn't crash.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Like an airbag in a car — if something goes wrong (collision/error), it activates and protects you.</div>
+      <div class="ex"><span class="label">Flow</span>
+        1️⃣ <b>try</b> — code that might throw<br/>
+        2️⃣ <b>throw</b> — raise an exception<br/>
+        3️⃣ <b>catch</b> — handle it (multiple catch blocks, catch-all <code>catch(...)</code>)<br/>
+        Standard: <code>std::exception</code>, <code>runtime_error</code>, <code>out_of_range</code>, <code>bad_alloc</code>.
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">divide</span>(<span class="kw">int</span> a, <span class="kw">int</span> b){
+    <span class="kw">if</span>(b == <span class="num">0</span>) <span class="kw">throw</span> <span class="str">"Divide by zero!"</span>;
+    <span class="kw">return</span> a / b;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    <span class="kw">try</span>{
+        cout &lt;&lt; divide(<span class="num">10</span>,<span class="num">2</span>) &lt;&lt; endl;
+        cout &lt;&lt; divide(<span class="num">10</span>,<span class="num">0</span>) &lt;&lt; endl;
+    }
+    <span class="kw">catch</span>(<span class="kw">const char</span>* msg){
+        cout &lt;&lt; <span class="str">"Error: "</span> &lt;&lt; msg &lt;&lt; endl;
+    }
+    <span class="kw">catch</span>(...){
+        cout &lt;&lt; <span class="str">"Unknown error"</span>;
+    }
+    cout &lt;&lt; <span class="str">"Program continues..."</span>;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>5<br/>Error: Divide by zero!<br/>Program continues...</div>
+    </div>
+
+    <!-- 16. Class & Object -->
+    <div class="lesson">
+      <span class="tag">OOP</span>
+      <h3>16. Class &amp; Object</h3>
+      <div class="def"><span class="label">Definition</span>
+        A <b>class</b> is a user-defined blueprint that bundles <b>data members</b> (properties) and <b>member functions</b> (behaviors). An <b>object</b> is an <b>instance</b> created from a class.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Class = car blueprint. Objects = actual cars (BMW, Audi, Tata) made from the blueprint.</div>
+      <div class="ex"><span class="label">Access Specifiers</span>
+        • <b>private</b> (default) — accessible only inside class<br/>
+        • <b>public</b> — accessible everywhere<br/>
+        • <b>protected</b> — accessible in class &amp; derived classes
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> Student{
+<span class="kw">public</span>:
+    string name;
+    <span class="kw">int</span>    roll;
+    <span class="kw">void</span> setData(string n, <span class="kw">int</span> r){ name=n; roll=r; }
+    <span class="kw">void</span> show(){ cout &lt;&lt; name &lt;&lt; <span class="str">" - "</span> &lt;&lt; roll &lt;&lt; endl; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    Student s1, s2;
+    s1.setData(<span class="str">"Ram"</span>,   <span class="num">10</span>);
+    s2.setData(<span class="str">"Shyam"</span>, <span class="num">11</span>);
+    s1.show();
+    s2.show();
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Ram - 10<br/>Shyam - 11</div>
+    </div>
+
+    <!-- 17. Constructor & Destructor -->
+    <div class="lesson">
+      <span class="tag">OOP</span>
+      <h3>17. Constructor &amp; Destructor</h3>
+      <div class="def"><span class="label">Definition</span>
+        A <b>constructor</b> is a special member function (same name as the class, no return type) that runs automatically when an object is created. A <b>destructor</b> (<code>~ClassName</code>) runs automatically when the object is destroyed — used to free resources.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        Constructor = entering a hotel (room booked, welcome drink). Destructor = checkout (room cleaned, key returned).</div>
+      <div class="ex"><span class="label">Types of Constructors</span>
+        1️⃣ <b>Default</b> — no parameters<br/>
+        2️⃣ <b>Parameterized</b> — takes arguments<br/>
+        3️⃣ <b>Copy</b> — initializes from another object: <code>ClassName(const ClassName &amp;obj)</code>
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> Box{
+    <span class="kw">int</span> w;
+<span class="kw">public</span>:
+    Box()         { w = <span class="num">0</span>;  cout &lt;&lt; <span class="str">"Default ctor\n"</span>; }
+    Box(<span class="kw">int</span> x)    { w = x;  cout &lt;&lt; <span class="str">"Param ctor: "</span> &lt;&lt; w &lt;&lt; endl; }
+    Box(<span class="kw">const</span> Box &amp;b){ w = b.w; cout &lt;&lt; <span class="str">"Copy ctor: "</span> &lt;&lt; w &lt;&lt; endl; }
+    ~Box()        { cout &lt;&lt; <span class="str">"Destructor for "</span> &lt;&lt; w &lt;&lt; endl; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    Box a;
+    Box b(<span class="num">10</span>);
+    Box c = b;     <span class="cm">// copy</span>
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Default ctor<br/>Param ctor: 10<br/>Copy ctor: 10<br/>Destructor for 10<br/>Destructor for 10<br/>Destructor for 0</div>
+    </div>
+
+    <!-- 18. Encapsulation -->
+    <div class="lesson">
+      <span class="tag">OOP</span>
+      <h3>18. Encapsulation</h3>
+      <div class="def"><span class="label">Definition</span>
+        Encapsulation = wrapping <b>data + methods</b> together inside a single unit (class) and restricting direct access to data using <b>private</b> members + public <b>getter/setter</b> functions.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A medicine capsule — different drugs sealed inside one shell. You can use it but can't see/modify the contents directly.</div>
+      <div class="ex"><span class="label">Benefits</span>
+        • Data security<br/>
+        • Controlled access via getters/setters<br/>
+        • Easy to maintain and modify
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> Bank{
+<span class="kw">private</span>:
+    <span class="kw">double</span> balance = <span class="num">0</span>;
+<span class="kw">public</span>:
+    <span class="kw">void</span> deposit(<span class="kw">double</span> a){
+        <span class="kw">if</span>(a &gt; <span class="num">0</span>) balance += a;
+    }
+    <span class="kw">void</span> withdraw(<span class="kw">double</span> a){
+        <span class="kw">if</span>(a &gt; <span class="num">0</span> &amp;&amp; a &lt;= balance) balance -= a;
+    }
+    <span class="kw">double</span> getBalance() <span class="kw">const</span> { <span class="kw">return</span> balance; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    Bank b;
+    b.deposit(<span class="num">5000</span>);
+    b.withdraw(<span class="num">1500</span>);
+    cout &lt;&lt; <span class="str">"Balance: "</span> &lt;&lt; b.getBalance();
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Balance: 3500</div>
+    </div>
+
+    <!-- 19. Data Hiding & Abstraction -->
+    <div class="lesson">
+      <span class="tag">OOP</span>
+      <h3>19. Data Hiding &amp; Abstraction</h3>
+      <div class="def"><span class="label">Definition</span>
+        <b>Data Hiding</b> = restricting access to internal data using <code>private</code>/<code>protected</code> so outside code can't tamper with it.<br/>
+        <b>Abstraction</b> = showing only essential features and hiding the implementation details, typically using <b>abstract classes</b> with <b>pure virtual functions</b> (<code>=0</code>).</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        ATM: you press buttons and get money — internal banking process is hidden (abstraction). Your PIN is private (data hiding).</div>
+      <div class="ex"><span class="label">Key Points</span>
+        • Abstract class = at least one pure virtual function<br/>
+        • Cannot create object of abstract class<br/>
+        • Derived class must override all pure virtuals
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> Shape{                       <span class="cm">// abstract class</span>
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> draw() = <span class="num">0</span>;     <span class="cm">// pure virtual</span>
+    <span class="kw">virtual</span> ~Shape(){}
+};
+
+<span class="kw">class</span> Circle : <span class="kw">public</span> Shape{
+<span class="kw">public</span>:
+    <span class="kw">void</span> draw() <span class="kw">override</span> { cout &lt;&lt; <span class="str">"Drawing Circle\n"</span>; }
+};
+
+<span class="kw">class</span> Square : <span class="kw">public</span> Shape{
+<span class="kw">public</span>:
+    <span class="kw">void</span> draw() <span class="kw">override</span> { cout &lt;&lt; <span class="str">"Drawing Square\n"</span>; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    Shape *s1 = <span class="kw">new</span> Circle;
+    Shape *s2 = <span class="kw">new</span> Square;
+    s1-&gt;draw();
+    s2-&gt;draw();
+    <span class="kw">delete</span> s1; <span class="kw">delete</span> s2;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>Drawing Circle<br/>Drawing Square</div>
+    </div>
+
+    <!-- 20. Inheritance -->
+    <div class="lesson">
+      <span class="tag">OOP</span>
+      <h3>20. Inheritance &amp; Its 5 Types</h3>
+      <div class="def"><span class="label">Definition</span>
+        Inheritance allows one class (<b>derived/child</b>) to acquire the properties and methods of another class (<b>base/parent</b>). Promotes <b>code reusability</b> and establishes an "is-a" relationship.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A child inherits eyes/skin colour from parents — same in OOP, child class inherits parent class features.</div>
+      <div class="ex"><span class="label">5 Types</span>
+        1️⃣ <b>Single</b> — one parent → one child<br/>
+        2️⃣ <b>Multilevel</b> — Grandparent → Parent → Child<br/>
+        3️⃣ <b>Multiple</b> — two (or more) parents → one child<br/>
+        4️⃣ <b>Hierarchical</b> — one parent → many children<br/>
+        5️⃣ <b>Hybrid</b> — combination of the above
+      </div>
+<pre><code><span class="cm">// ===== 1. Single Inheritance =====</span>
+<span class="kw">class</span> A{ <span class="kw">public</span>: <span class="kw">void</span> hi(){ cout &lt;&lt; <span class="str">"A "</span>; } };
+<span class="kw">class</span> B : <span class="kw">public</span> A{ <span class="kw">public</span>: <span class="kw">void</span> hello(){ cout &lt;&lt; <span class="str">"B\n"</span>; } };
+
+<span class="cm">// ===== 2. Multilevel =====</span>
+<span class="kw">class</span> C : <span class="kw">public</span> B{ <span class="kw">public</span>: <span class="kw">void</span> hey(){ cout &lt;&lt; <span class="str">"C\n"</span>; } };
+
+<span class="cm">// ===== 3. Multiple =====</span>
+<span class="kw">class</span> Company{ <span class="kw">public</span>: string name = <span class="str">"DeviX"</span>; };
+<span class="kw">class</span> Branch { <span class="kw">public</span>: string city = <span class="str">"Indore"</span>; };
+<span class="kw">class</span> HR : <span class="kw">public</span> Company, <span class="kw">public</span> Branch{
+<span class="kw">public</span>: <span class="kw">void</span> show(){ cout &lt;&lt; name &lt;&lt; <span class="str">" - "</span> &lt;&lt; city &lt;&lt; endl; }
+};
+
+<span class="cm">// ===== 4. Hierarchical =====</span>
+<span class="kw">class</span> Vehicle{ <span class="kw">public</span>: <span class="kw">void</span> run(){ cout &lt;&lt; <span class="str">"Vehicle runs\n"</span>; } };
+<span class="kw">class</span> Car  : <span class="kw">public</span> Vehicle{};
+<span class="kw">class</span> Bike : <span class="kw">public</span> Vehicle{};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    B b; b.hi(); b.hello();        <span class="cm">// single</span>
+    C c; c.hi(); c.hello(); c.hey();<span class="cm">// multilevel</span>
+    HR h; h.show();                 <span class="cm">// multiple</span>
+    Car car; car.run();             <span class="cm">// hierarchical</span>
+    Bike bk; bk.run();
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>A B<br/>A B<br/>C<br/>DeviX - Indore<br/>Vehicle runs<br/>Vehicle runs</div>
+    </div>
+
+    <!-- 21. Polymorphism -->
+    <div class="lesson">
+      <span class="tag">OOP</span>
+      <h3>21. Polymorphism &amp; Its Types</h3>
+      <div class="def"><span class="label">Definition</span>
+        Polymorphism = "<b>many forms</b>". The same function name or operator behaves differently depending on context.</div>
+      <div class="real"><span class="label">Real-life Hint</span>
+        A person is a son at home, an employee at office, a customer at a shop — same person, different roles.</div>
+      <div class="ex"><span class="label">Two Types</span>
+        ✅ <b>Compile-time (Static)</b><br/>
+        &nbsp;&nbsp;• Function Overloading<br/>
+        &nbsp;&nbsp;• Operator Overloading<br/>
+        ✅ <b>Run-time (Dynamic)</b><br/>
+        &nbsp;&nbsp;• Function Overriding using <code>virtual</code><br/>
+        &nbsp;&nbsp;• Achieved via base-class pointer to derived object
+      </div>
+<pre><code><span class="kw">#include</span>&lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+
+<span class="cm">// ===== Function Overloading (Compile-time) =====</span>
+<span class="kw">int</span>    <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b){ <span class="kw">return</span> a + b; }
+<span class="kw">double</span> <span class="fn">add</span>(<span class="kw">double</span> a, <span class="kw">double</span> b){ <span class="kw">return</span> a + b; }
+<span class="kw">int</span>    <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c){ <span class="kw">return</span> a + b + c; }
+
+<span class="cm">// ===== Operator Overloading =====</span>
+<span class="kw">class</span> Complex{
+<span class="kw">public</span>:
+    <span class="kw">int</span> r, i;
+    Complex(<span class="kw">int</span> r=<span class="num">0</span>, <span class="kw">int</span> i=<span class="num">0</span>) : r(r), i(i){}
+    Complex <span class="kw">operator</span>+(<span class="kw">const</span> Complex &amp;o){
+        <span class="kw">return</span> Complex(r+o.r, i+o.i);
+    }
+};
+
+<span class="cm">// ===== Function Overriding (Run-time) =====</span>
+<span class="kw">class</span> Animal{
+<span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> sound(){ cout &lt;&lt; <span class="str">"Some sound\n"</span>; }
+};
+<span class="kw">class</span> Dog : <span class="kw">public</span> Animal{
+<span class="kw">public</span>: <span class="kw">void</span> sound() <span class="kw">override</span> { cout &lt;&lt; <span class="str">"Woof!\n"</span>; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(){
+    cout &lt;&lt; add(<span class="num">2</span>,<span class="num">3</span>) &lt;&lt; <span class="str">" "</span> &lt;&lt; add(<span class="num">2.5</span>,<span class="num">3.5</span>) &lt;&lt; <span class="str">" "</span> &lt;&lt; add(<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>) &lt;&lt; endl;
+
+    Complex c1(<span class="num">1</span>,<span class="num">2</span>), c2(<span class="num">3</span>,<span class="num">4</span>), c3 = c1 + c2;
+    cout &lt;&lt; c3.r &lt;&lt; <span class="str">"+"</span> &lt;&lt; c3.i &lt;&lt; <span class="str">"i\n"</span>;
+
+    Animal *p = <span class="kw">new</span> Dog;
+    p-&gt;sound();
+    <span class="kw">delete</span> p;
+}
+</code></pre>
+      <div class="out"><span class="label">Output</span>5 6 6<br/>4+6i<br/>Woof!</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Trainer ===== -->
+<section id="trainer" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-title">
+      <h2>Meet Your <span>Trainer</span></h2>
+      <p>Learn from an industry expert with real project experience</p>
+    </div>
+    <div class="trainer">
+      <div class="avatar">RS</div>
+      <div>
+        <h3>Ram Sir</h3>
+        <div class="role">Technical Trainer &nbsp;|&nbsp; Software Engineer &amp; Mentor</div>
+        <p>2+ years of teaching experience with 500+ students trained in C, C++, Python, Java, Web Development &amp; Data Structures. Known for explaining complex topics with simple real-life examples in Hindi + English.</p>
+        <p>🎯 Cracked 50+ student placements · 🎓 Conducted 200+ live sessions · 💼 Built real-world apps used by 100+ users.</p>
+        <div class="skills">
+          <span>C++</span><span>OOP</span><span>DSA</span><span>Python</span>
+          <span>Java</span><span>MERN</span><span>System Design</span><span>Interview Prep</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pricing ===== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2>Choose Your <span>Plan</span></h2>
+      <p>Start free or unlock premium with 1-on-1 mentorship</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free Course</h3>
+        <div class="price">₹0</div>
+        <ul>
+          <li>Full course content access</li>
+          <li>200+ code examples</li>
+          <li>30+ Q&amp;A &amp; star patterns</li>
+          <li>Quiz section</li>
+          <li>Self-paced learning</li>
+        </ul>
+        <a href="#contents" class="btn btn-ghost" style="display:block">Start Free</a>
+      </div>
+      <div class="plan featured">
+        <span class="featured-badge">⭐ Most Popular</span>
+        <h3>Premium + 1-on-1 Live</h3>
+        <div class="price">₹3,599</div>
+        <ul>
+          <li>Everything in Free</li>
+          <li><b>One-to-one live sessions</b></li>
+          <li>Live doubt clearing &amp; lectures</li>
+          <li>Project + interview prep</li>
+          <li>Resume + certificate</li>
+          <li>Lifetime mentorship support</li>
+        </ul>
+        <a href="#enroll" class="btn btn-primary" style="display:block">Enroll Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quiz ===== -->
+<section id="quiz" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-title">
+      <h2>Test Your <span>Knowledge</span></h2>
+      <p>Objective MCQ Quiz – pick the right answer</p>
+    </div>
+    <div class="quiz" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ===== 30+ QA ===== -->
+<section id="qa">
+  <div class="container">
+    <div class="section-title">
+      <h2>30+ Logical <span>Q&amp;A</span></h2>
+      <p>Most-asked C++ interview questions with answers</p>
+    </div>
+    <div id="qaList"></div>
+  </div>
+</section>
+
+<!-- ===== Star Patterns ===== -->
+<section id="patterns" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-title">
+      <h2>20+ Star <span>Patterns</span></h2>
+      <p>Logic-building patterns asked in every interview</p>
+    </div>
+    <div class="pattern-grid" id="patternGrid"></div>
+  </div>
+</section>
+
+<!-- ===== Forms ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Enroll &amp; <span>Contact</span></h2>
+      <p>Submit and we’ll receive it instantly on WhatsApp</p>
+    </div>
+    <div class="forms-wrap">
+      <!-- Enroll -->
+      <div class="form-card" id="enroll">
+        <h3>📝 Enrollment Form</h3>
+        <form onsubmit="return sendForm(event,'enroll')">
+          <label>Full Name</label>
+          <input id="e_name" required maxlength="60" placeholder="Your Full Name"/>
+          <span class="err" id="err_e_name">Please enter your name</span>
+
+          <label>Email</label>
+          <input id="e_email" type="email" required maxlength="80" placeholder="you@example.com"/>
+
+          <label>Phone Number</label>
+          <input id="e_phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile"/>
+          <span class="err" id="err_e_phone">Enter valid 10-digit number</span>
+
+          <label>Choose Plan</label>
+          <select id="e_plan">
+            <option>Free Course</option>
+            <option>Premium + 1-on-1 (₹3599)</option>
+          </select>
+
+          <label>Message (optional)</label>
+          <textarea id="e_msg" maxlength="400" placeholder="Anything you want to share..."></textarea>
+
+          <button type="submit" class="btn btn-primary">📤 Submit Enrollment</button>
+        </form>
+      </div>
+
+      <!-- Query -->
+      <div class="form-card">
+        <h3>💬 Send Your Query</h3>
+        <form onsubmit="return sendForm(event,'query')">
+          <label>Full Name</label>
+          <input id="q_name" required maxlength="60" placeholder="Your Name"/>
+
+          <label>Email</label>
+          <input id="q_email" type="email" required maxlength="80" placeholder="Email"/>
+
+          <label>Phone</label>
+          <input id="q_phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile"/>
+
+          <label>Your Query</label>
+          <textarea id="q_msg" required maxlength="500" placeholder="Type your doubt or question here..."></textarea>
+
+          <button type="submit" class="btn btn-wa">🚀 Send Query on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4 class="logo" style="font-size:1.2rem">⚡ C++ Mastery</h4>
+        <p>Complete C++ programming course - basic to advance, interview ready. Built with ❤️ by Ram Sir.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#topics">Topics</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#contents">Course</a>
+        <a href="#trainer">Trainer</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="#quiz">Quiz</a>
+        <a href="#qa">Q&amp;A</a>
+        <a href="#patterns">Star Patterns</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📞 +91 9753528324</p>
+        <p>📧 ramsirdevix@gmail.com</p>
+        <a href="https://wa.me/919753528324" target="_blank">💬 WhatsApp Us</a>
+        <a href="https://www.instagram.com/iamramsir" target="_blank">💬 Instagram</a>
+
+      </div>
+    </div>
+    <div class="copy">© 2026 C++ Mastery by Ram Sir · All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919753528324" class="float-wa" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+/* ============ Quiz Data ============ */
+const quizData = [
+ {q:"Who developed C++?",o:["Dennis Ritchie","Bjarne Stroustrup","James Gosling","Guido van Rossum"],a:1},
+ {q:"Which is NOT a fundamental data type in C++?",o:["int","float","string","char"],a:2},
+ {q:"What is the size of int (typically)?",o:["1 byte","2 bytes","4 bytes","8 bytes"],a:2},
+ {q:"Which operator is used to access address of variable?",o:["*","&","#","@"],a:1},
+ {q:"Which loop runs at least one time?",o:["for","while","do-while","none"],a:2},
+ {q:"OOP stands for?",o:["Object Oriented Programming","Output Output Processing","Open Online Project","Other"],a:0},
+ {q:"Which keyword is used to inherit a class?",o:["extends","inherits",":","->"],a:2},
+ {q:"Run-time polymorphism is achieved by?",o:["Overloading","Overriding (virtual)","Templates","Friend"],a:1},
+ {q:"Which of these is dynamic memory operator?",o:["malloc","new","alloc","reserve"],a:1},
+ {q:"File reading uses?",o:["ofstream","ifstream","fstream","cin"],a:1},
+ {q:"Default access specifier in class is?",o:["public","private","protected","none"],a:1},
+ {q:"Which is correct to declare pointer?",o:["int p;","int *p;","int &p;","ptr int;"],a:1}
+];
+const qb = document.getElementById('quizBox');
+let html='';
+quizData.forEach((it,i)=>{
+  html += `<div class="q"><div class="qt">Q${i+1}. ${it.q}</div><div class="opts">`;
+  it.o.forEach((op,j)=> html += `<div class="opt" onclick="pick(this,${i},${j})">${String.fromCharCode(65+j)}. ${op}</div>`);
+  html += `</div></div>`;
+});
+html += `<button class="btn btn-primary" onclick="showResult()" style="width:100%;margin-top:10px">Show Result</button><div class="quiz-result" id="qr"></div>`;
+qb.innerHTML = html;
+const userAns = {};
+function pick(el,qi,oi){
+  const parent = el.parentElement;
+  parent.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+  if(oi===quizData[qi].a){ el.classList.add('correct'); }
+  else{ el.classList.add('wrong'); parent.children[quizData[qi].a].classList.add('correct'); }
+  userAns[qi]=oi;
+}
+function showResult(){
+  let s=0; quizData.forEach((it,i)=>{ if(userAns[i]===it.a) s++; });
+  const r=document.getElementById('qr');
+  r.style.display='block';
+  r.innerHTML = `🎯 You scored <span style="color:var(--accent)">${s}/${quizData.length}</span> — ${s>=quizData.length*0.7?'Excellent! 🏆':s>=quizData.length*0.4?'Good, keep practicing! 👍':'Need more revision 📚'}`;
+}
+
+/* ============ Q&A Data (30+) ============ */
+const qaData = [
+ ["What is C++?","C++ is a general-purpose, object-oriented programming language created by Bjarne Stroustrup as an extension of C language. It supports both procedural and OOP."],
+ ["What is the difference between C and C++?","C is procedural, C++ is both procedural and object-oriented. C++ supports classes, inheritance, polymorphism, encapsulation, function/operator overloading."],
+ ["What is a class and an object?","Class is a blueprint defining properties and methods. Object is an instance created from that class."],
+ ["What is encapsulation?","Wrapping data and methods together inside a class and restricting direct access using private members + getters/setters."],
+ ["What is abstraction?","Hiding internal implementation and showing only essential features. Done using abstract classes/pure virtual functions."],
+ ["What is inheritance?","A mechanism where a child class acquires properties and methods of a parent class for code reusability."],
+ ["What are the types of inheritance?","Single, Multilevel, Multiple, Hierarchical, and Hybrid inheritance."],
+ ["What is polymorphism?","Same function/operator behaving differently. Two types: compile-time (overloading) and run-time (overriding using virtual)."],
+ ["What is function overloading?","Two or more functions with the same name but different parameters."],
+ ["What is function overriding?","Redefining a parent class function inside a child class with the same signature, used with virtual keyword."],
+ ["What is a constructor?","A special member function with the same name as the class that runs automatically when an object is created."],
+ ["Types of constructors?","Default, Parameterized, Copy constructor."],
+ ["What is a destructor?","Special function (~ClassName) that runs automatically when object goes out of scope, used to free resources."],
+ ["What is a virtual function?","A member function declared with virtual keyword in base class and overridden in derived class to achieve run-time polymorphism."],
+ ["What is a pure virtual function?","A virtual function with =0 making the class abstract: virtual void f()=0;"],
+ ["What is a friend function?","A function that is not a member of the class but can access its private and protected members."],
+ ["What is a pointer?","A variable that stores the memory address of another variable."],
+ ["Difference between pointer and reference?","Pointer can be null and reassigned, has its own address. Reference is an alias to existing variable, must be initialized, cannot be null."],
+ ["What is dynamic memory allocation?","Allocating memory at runtime using new, freeing using delete. Done on heap."],
+ ["What is a memory leak?","Memory allocated using new but never freed using delete, causing wasted RAM."],
+ ["What is the difference between struct and class?","By default struct members are public; class members are private. Otherwise both are similar."],
+ ["What is the difference between struct and union?","Struct gives separate memory to each member. Union shares the same memory among all members."],
+ ["What is exception handling?","Mechanism to handle runtime errors using try, catch, throw to prevent program crash."],
+ ["What is the difference between new/delete and malloc/free?","new/delete are C++ operators that call constructors/destructors and are type-safe. malloc/free are C functions, don’t call constructors."],
+ ["What is this pointer?","An implicit pointer available inside non-static member functions pointing to the current object."],
+ ["What is the role of access specifiers?","They control visibility — public (everywhere), private (only inside class), protected (class + derived)."],
+ ["What is a copy constructor?","A constructor that initializes an object using another object of the same class. Syntax: ClassName(const ClassName &obj)."],
+ ["What is operator overloading?","Giving extra meaning to existing operators (+, -, ==) for user-defined types."],
+ ["What is namespace?","A container that prevents name collisions, e.g., std namespace contains cout, cin, endl."],
+ ["What is STL?","Standard Template Library — provides ready-to-use templates for data structures (vector, map, set) and algorithms (sort, find)."],
+ ["What is inline function?","A function whose code is inserted at the call site by the compiler instead of jumping, improves speed for small functions."],
+ ["What is recursion?","A function calling itself directly or indirectly until a base condition is met. Example: factorial, fibonacci."],
+ ["What is the difference between compile-time and run-time polymorphism?","Compile-time: decided at compile time (overloading, templates). Run-time: decided at runtime (virtual functions, overriding)."]
+];
+const qaList = document.getElementById('qaList');
+qaList.innerHTML = qaData.map((it,i)=>`
+  <div class="qa-item" onclick="this.classList.toggle('open')">
+    <div class="qa-q">Q${i+1}. ${it[0]}</div>
+    <div class="qa-a">${it[1]}</div>
+  </div>`).join('');
+
+/* ============ Star Patterns (21) — C++ Code + Output ============ */
+/*
+   Each entry: [title, cppCode, outputGenerator(n)]
+   outputGenerator returns the text the C++ program prints for n=5.
+*/
+const N = 5;
+const escHtml = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+const patterns = [
+ ['1. Right Triangle',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=i;j++) cout<<"* ";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=i;j++)p+='* ';p+='\n';}return p;}],
+
+ ['2. Inverted Right Triangle',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=n;i>=1;i--){
+        for(let j=1;j<=i;j++) cout<<"* ";
+        cout<<endl;
+    }
+}`.replace(/let /g,'int '),
+  n=>{let p='';for(let i=n;i>=1;i--){for(let j=1;j<=i;j++)p+='* ';p+='\n';}return p;}],
+
+ ['3. Pyramid',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++) cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+='*';p+='\n';}return p;}],
+
+ ['4. Inverted Pyramid',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=n;i>=1;i--){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++) cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=n;i>=1;i--){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+='*';p+='\n';}return p;}],
+
+ ['5. Diamond',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    // upper
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++) cout<<"*";
+        cout<<endl;
+    }
+    // lower
+    for(int i=n-1;i>=1;i--){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++) cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+='*';p+='\n';}for(let i=n-1;i>=1;i--){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+='*';p+='\n';}return p;}],
+
+ ['6. Hollow Square',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++){
+            if(i==1||i==n||j==1||j==n) cout<<"*";
+            else cout<<" ";
+        }
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n;j++)p+=(i===1||i===n||j===1||j===n)?'*':' ';p+='\n';}return p;}],
+
+ ['7. Solid Square',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++) cout<<"* ";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n;j++)p+='* ';p+='\n';}return p;}],
+
+ ['8. Mirrored Right Triangle',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=i;j++)   cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=i;j++)p+='*';p+='\n';}return p;}],
+
+ ['9. Hollow Pyramid',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++){
+            if(j==1 || j==2*i-1 || i==n) cout<<"*";
+            else cout<<" ";
+        }
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+=(j===1||j===2*i-1||i===n)?'*':' ';p+='\n';}return p;}],
+
+ ['10. Number Triangle',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=i;j++) cout<<j<<" ";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=i;j++)p+=j+' ';p+='\n';}return p;}],
+
+ ['11. Floyd Triangle',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5, k=1;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=i;j++) cout<<k++<<" ";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';let k=1;for(let i=1;i<=n;i++){for(let j=1;j<=i;j++)p+=(k++)+' ';p+='\n';}return p;}],
+
+ ['12. Pascal Triangle',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n-i;j++) cout<<" ";
+        int v=1;
+        for(int j=0;j<=i;j++){
+            cout<<v<<" ";
+            v = v*(i-j)/(j+1);
+        }
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=0;i<n;i++){for(let j=0;j<n-i;j++)p+=' ';let v=1;for(let j=0;j<=i;j++){p+=v+' ';v=v*(i-j)/(j+1);}p+='\n';}return p;}],
+
+ ['13. Butterfly',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    // upper
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=i;j++)        cout<<"*";
+        for(int j=1;j<=2*(n-i);j++)  cout<<" ";
+        for(int j=1;j<=i;j++)        cout<<"*";
+        cout<<endl;
+    }
+    // lower
+    for(int i=n;i>=1;i--){
+        for(int j=1;j<=i;j++)        cout<<"*";
+        for(int j=1;j<=2*(n-i);j++)  cout<<" ";
+        for(int j=1;j<=i;j++)        cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=i;j++)p+='*';for(let j=1;j<=2*(n-i);j++)p+=' ';for(let j=1;j<=i;j++)p+='*';p+='\n';}for(let i=n;i>=1;i--){for(let j=1;j<=i;j++)p+='*';for(let j=1;j<=2*(n-i);j++)p+=' ';for(let j=1;j<=i;j++)p+='*';p+='\n';}return p;}],
+
+ ['14. Rhombus',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=n;j++)   cout<<"* ";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=n;j++)p+='* ';p+='\n';}return p;}],
+
+ ['15. Hollow Rhombus',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=n;j++){
+            if(i==1||i==n||j==1||j==n) cout<<"* ";
+            else                       cout<<"  ";
+        }
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=n;j++)p+=(i===1||i===n||j===1||j===n)?'* ':'  ';p+='\n';}return p;}],
+
+ ['16. X Pattern',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++){
+            if(j==i || j==n-i+1) cout<<"*";
+            else cout<<" ";
+        }
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n;j++)p+=(j===i||j===n-i+1)?'*':' ';p+='\n';}return p;}],
+
+ ['17. Plus Sign',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5, m=(n+1)/2;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++){
+            if(i==m || j==m) cout<<"*";
+            else cout<<" ";
+        }
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';let m=Math.ceil(n/2);for(let i=1;i<=n;i++){for(let j=1;j<=n;j++)p+=(i===m||j===m)?'*':' ';p+='\n';}return p;}],
+
+ ['18. Heart Pattern',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=6;
+    // top two bumps
+    for(int i=n/2; i<=n; i+=2){
+        for(int j=1; j<n-i; j+=2) cout<<" ";
+        for(int j=1; j<=i; j++)   cout<<"*";
+        for(int j=1; j<=n-i; j++) cout<<" ";
+        for(int j=1; j<=i; j++)   cout<<"*";
+        cout<<endl;
+    }
+    // lower triangle
+    for(int i=n; i>=1; i--){
+        for(int j=i; j<n; j++)    cout<<" ";
+        for(int j=1; j<=2*i-1;j++)cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>` * *   * *\n*   * *   *\n*         *\n *       * \n  *     *  \n   *   *   \n    * *    \n     *     \n`],
+
+ ['19. Half Diamond',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=i;j++) cout<<"*";
+        cout<<endl;
+    }
+    for(int i=n-1;i>=1;i--){
+        for(int j=1;j<=i;j++) cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=i;j++)p+='*';p+='\n';}for(let i=n-1;i>=1;i--){for(let j=1;j<=i;j++)p+='*';p+='\n';}return p;}],
+
+ ['20. Sandglass (Hourglass)',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    // top inverted
+    for(int i=n;i>=1;i--){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++) cout<<"*";
+        cout<<endl;
+    }
+    // bottom upright
+    for(int i=2;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=2*i-1;j++) cout<<"*";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=n;i>=1;i--){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+='*';p+='\n';}for(let i=2;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=2*i-1;j++)p+='*';p+='\n';}return p;}],
+
+ ['21. Number Pyramid',
+`#include<iostream>
+using namespace std;
+int main(){
+    int n=5;
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n-i;j++) cout<<" ";
+        for(int j=1;j<=i;j++)   cout<<i<<" ";
+        cout<<endl;
+    }
+}`,
+  n=>{let p='';for(let i=1;i<=n;i++){for(let j=1;j<=n-i;j++)p+=' ';for(let j=1;j<=i;j++)p+=i+' ';p+='\n';}return p;}]
+];
+
+const pg = document.getElementById('patternGrid');
+pg.innerHTML = patterns.map(([title,code,outFn])=>`
+  <div class="pattern">
+    <h4>${title}</h4>
+    <span class="p-label">C++ Code</span>
+    <pre class="p-code">${escHtml(code)}</pre>
+    <span class="p-label">Output (n = 5)</span>
+    <pre class="p-out">${escHtml(outFn(N))}</pre>
+  </div>`).join('');
+
+/* ============ Form → WhatsApp ============ */
+const WA_NUMBER = '919753528324';
+function sendForm(e,type){
+  e.preventDefault();
+  let msg='', valid=true;
+  const trim = (id)=>(document.getElementById(id).value||'').trim();
+  if(type==='enroll'){
+    const name=trim('e_name'), email=trim('e_email'), phone=trim('e_phone'),
+          plan=document.getElementById('e_plan').value, m=trim('e_msg');
+    if(!name||!email||!/^[0-9]{10}$/.test(phone)){ alert('Please fill all required fields correctly.'); return false; }
+    msg = `*🎓 New Enrollment - C++ Course*%0A%0A`+
+          `*Name:* ${encodeURIComponent(name)}%0A`+
+          `*Email:* ${encodeURIComponent(email)}%0A`+
+          `*Phone:* ${encodeURIComponent(phone)}%0A`+
+          `*Plan:* ${encodeURIComponent(plan)}%0A`+
+          (m?`*Message:* ${encodeURIComponent(m)}%0A`:'');
+  } else {
+    const name=trim('q_name'), email=trim('q_email'), phone=trim('q_phone'), m=trim('q_msg');
+    if(!name||!email||!/^[0-9]{10}$/.test(phone)||!m){ alert('Please fill all fields correctly.'); return false; }
+    msg = `*💬 New Query - C++ Course*%0A%0A`+
+          `*Name:* ${encodeURIComponent(name)}%0A`+
+          `*Email:* ${encodeURIComponent(email)}%0A`+
+          `*Phone:* ${encodeURIComponent(phone)}%0A`+
+          `*Query:* ${encodeURIComponent(m)}`;
+  }
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`,'_blank');
+  e.target.reset();
+  return false;
+}
+
+/* JSON-LD SEO */
+const ld = document.createElement('script');
+ld.type='application/ld+json';
+ld.text = JSON.stringify({
+ "@context":"https://schema.org","@type":"Course",
+ "name":"C++ Programming - Basic to Advance Interview Ready",
+ "description":"Complete C++ course covering variables, OOP, pointers, file handling, exception handling, 30+ interview Q&A and 20+ star patterns.",
+ "provider":{"@type":"Organization","name":"DeviX Solution"}
+});
+document.head.appendChild(ld);
+</script>
+</body>
+</html>
